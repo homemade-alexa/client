@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
 set -e
 cd "$(dirname "$0")"
-exec /usr/bin/python3 chat.py "$@"
+if [ ! -d venv ]; then
+    python3 -m venv venv
+fi
+venv/bin/pip install -q -r requirements.txt
+exec venv/bin/python chat.py "$@"
